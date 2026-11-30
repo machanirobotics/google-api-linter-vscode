@@ -6,6 +6,11 @@ All notable changes to this extension are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Requires VS Code 1.146 or later** (was 1.137), to build against the
+  1.146 API typings. Editors still on an older VS Code base keep 2.0.6.
+
 ## [2.0.6]
 
 ### Changed

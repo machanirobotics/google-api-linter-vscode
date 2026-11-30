@@ -216,7 +216,7 @@ off and per-file ones keep working. It says which limit it hit and why.
 
 | | |
 | --- | --- |
-| VS Code | 1.137.0 or later |
+| VS Code | 1.146.0 or later |
 | `api-linter` | Downloaded automatically |
 | googleapis, protobuf | Downloaded automatically into `~/.gapi` |
 | `buf` | Recommended — formatting, registry, codegen |

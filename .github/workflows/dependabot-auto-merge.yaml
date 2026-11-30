@@ -47,6 +47,9 @@ jobs:
       - name: Wait for CI
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Nothing is checked out, so gh has no git remote to infer the repo
+          # from. Without this every gh call fails and the wait loop sees 0/0.
+          GH_REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
           # This workflow is itself a check on the PR. Waiting on it would
           # deadlock, so it is filtered out by name -- keep this in step with
@@ -59,7 +62,10 @@ jobs:
           deadline=$(( $(date +%s) + WAIT_SECONDS ))
 
           while :; do
-            all=$(gh pr checks "$PR" --json name,workflow,bucket 2>/dev/null || echo '[]')
+            # gh exits 8 while checks are pending and 1 when one has failed,
+            # but still prints the JSON; only fall back when it printed nothing.
+            all=$(gh pr checks "$PR" --json name,workflow,bucket 2>/dev/null) || true
+            [ -n "$all" ] || all='[]'
             others=$(jq --arg self "$SELF" '[.[] | select(.workflow != $self)]' <<<"$all")
 
             total=$(jq 'length' <<<"$others")
@@ -92,6 +98,7 @@ jobs:
       - name: Merge
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail

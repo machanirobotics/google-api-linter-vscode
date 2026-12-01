@@ -697,7 +697,7 @@
 		"@biomejs/biome": "^2.5.13",
 		"@tailwindcss/cli": "^4.3.5",
 		"@types/bun": "^1.4.5",
-		"@types/node": "^26.6.6",
+		"@types/node": "^26.6.11",
 		"@types/vscode": "^1.146.0",
 		"@vscode/test-electron": "^3.0.0",
 		"@vscode/vsce": "^4.1.1",

@@ -1,10 +1,53 @@
+# Dependabot: npm + bun + GitHub Actions. Biome is in dev-dependencies and grouped; CI (lint.yaml) uses biome.json.
+# Dependabot PRs are not auto-merged: walle (the tpp-walle GitHub App) routes
+# them to Infra & Devops, and a person merges once CI is green.
 version: 2
+
 updates:
-  - package-ecosystem: "bun"
-    directory: "/"
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: "weekly"
-  - package-ecosystem: "github-actions"
-    directory: "/"
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    labels:
+      - dependencies
+    groups:
+      protobuf:
+        patterns:
+          - "@protobuf-ts/*"
+          - google-protobuf
+          - grpc-web
+      dev-dependencies:
+        dependency-type: development
+      biome:
+        patterns:
+          - "@biomejs/biome"
+      npm-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: bun
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
+    labels:
+      - dependencies
+    groups:
+      bun-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels:
+      - ci
+      - dependencies
+    groups:
+      github-actions-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]

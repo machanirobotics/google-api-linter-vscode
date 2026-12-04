@@ -687,7 +687,8 @@
 		"test:watch": "bun test --watch src/test/unit"
 	},
 	"overrides": {
-		"glob": "^13.0.0"
+		"glob": "^13.0.0",
+		"minimatch": "^11.0.8"
 	},
 	"dependencies": {
 		"fast-glob": "^3.3.3",

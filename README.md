@@ -1,6 +1,6 @@
 # Protobuf AIP Linter
 
-[![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version-short/the-protobuf-project.tpp-aip-linter.svg?label=Marketplace&colorB=0078d4)](https://marketplace.visualstudio.com/items?itemName=the-protobuf-project.tpp-aip-linter) [![Installs](https://vsmarketplacebadges.dev/installs-short/the-protobuf-project.tpp-aip-linter.svg)](https://marketplace.visualstudio.com/items?itemName=the-protobuf-project.tpp-aip-linter) [![Rating](https://vsmarketplacebadges.dev/rating-star/the-protobuf-project.tpp-aip-linter.svg)](https://marketplace.visualstudio.com/items?itemName=the-protobuf-project.tpp-aip-linter&ssr=false#review-details) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE.md)
+[![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version-short/the-protobuf-project.tpp-aip-linter.svg?label=Marketplace&colorB=0078d4)](https://marketplace.visualstudio.com/items?itemName=the-protobuf-project.tpp-aip-linter) [![Installs](https://vsmarketplacebadges.dev/installs-short/the-protobuf-project.tpp-aip-linter.svg)](https://marketplace.visualstudio.com/items?itemName=the-protobuf-project.tpp-aip-linter) [![Rating](https://vsmarketplacebadges.dev/rating-star/the-protobuf-project.tpp-aip-linter.svg)](https://marketplace.visualstudio.com/items?itemName=the-protobuf-project.tpp-aip-linter&ssr=false#review-details) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 Design Protocol Buffer APIs that follow the [Google AIPs](https://google.aip.dev),
 without leaving the editor.
@@ -239,7 +239,7 @@ Contributions welcome — see the repository for issues and discussion.
 
 ## License
 
-Apache-2.0. See [LICENSE.md](LICENSE.md).
+Apache-2.0. See [LICENSE](LICENSE).
 
 ## Resources
 

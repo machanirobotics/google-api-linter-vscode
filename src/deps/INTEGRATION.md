@@ -9,7 +9,7 @@ extension host needs, not a change that was made.
 ```ts
 import {
 	buildDependencyModel, // filesystem only — safe on a buf.lock watcher
-	checkUpdates,         // network — user-invoked only
+	checkUpdates, // network — user-invoked only
 	invalidateDepCaches,
 } from "./deps";
 ```
@@ -20,7 +20,7 @@ import {
   `updatesChecked` is always `false` here.
 - `checkUpdates(model, options?): Promise<DependencyModel>`
   `options`: `{ bufPath?, run?, timeoutMs?, concurrency?, isCancelled?, log? }`.
-  Returns a *new* model; the input is never mutated, so a panel may still be
+  Returns a _new_ model; the input is never mutated, so a panel may still be
   rendering it.
 
 ## Requests on files this track does not own

@@ -119,14 +119,13 @@ jobs:
 
       - name: Upload VSIX to existing Release
         if: github.event_name == 'release'
-        uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 # v1.0.2
+        # gh is preinstalled on GitHub-hosted runners; replaces the archived
+        # actions/upload-release-asset.
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: ./tpp-aip-linter-${{ steps.get-version.outputs.version }}.vsix
-          asset_name: tpp-aip-linter-${{ steps.get-version.outputs.version }}.vsix
-          asset_content_type: application/vsix
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+          VSIX: ./tpp-aip-linter-${{ steps.get-version.outputs.version }}.vsix
+        run: gh release upload "$TAG" "$VSIX" --clobber --repo "$GITHUB_REPOSITORY"
 
       - name: Publish to VS Code Marketplace
         if: |

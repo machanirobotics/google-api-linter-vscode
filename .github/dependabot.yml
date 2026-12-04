@@ -19,11 +19,14 @@ updates:
           - "@protobuf-ts/*"
           - google-protobuf
           - grpc-web
-      dev-dependencies:
-        dependency-type: development
+        update-types: ["minor", "patch"]
       biome:
         patterns:
           - "@biomejs/biome"
+        update-types: ["minor", "patch"]
+      dev-dependencies:
+        dependency-type: development
+        update-types: ["minor", "patch"]
       bun-minor-and-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]

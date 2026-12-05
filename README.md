@@ -49,7 +49,7 @@ cycle.
 
 Select a service or message and **Details** shows its fields with their
 `field_behavior`, its annotations, and the rules that fired on it — including
-option keys that are *absent*, since that is usually what the rule is
+option keys that are _absent_, since that is usually what the rule is
 complaining about. It opens in the sidebar, or as an editor tab beside your
 code.
 
@@ -100,40 +100,40 @@ which is where API review actually happens.
 
 ## The sidebar
 
-| View | Answers |
-| --- | --- |
-| **Structure** | What is in this API — services, RPCs, resources, messages, enums, each row carrying its own finding count |
-| **Problems** | Which rules are firing, and how often |
-| **Dependencies** | What this workspace declares, generates, and imports against |
-| **Registries** | Which schema registries you browse |
+| View             | Answers                                                                                                   |
+| ---------------- | --------------------------------------------------------------------------------------------------------- |
+| **Structure**    | What is in this API — services, RPCs, resources, messages, enums, each row carrying its own finding count |
+| **Problems**     | Which rules are firing, and how often                                                                     |
+| **Dependencies** | What this workspace declares, generates, and imports against                                              |
+| **Registries**   | Which schema registries you browse                                                                        |
 
 ## Settings
 
-| Setting | Type | Default | |
-| --- | --- | --- | --- |
-| `gapi.lintOnStartup` | boolean | `true` | Lint the workspace when it opens |
-| `gapi.enableOnSave` | boolean | `true` | Lint on save |
-| `gapi.enableOnType` | boolean | `false` | Lint while typing |
-| `gapi.checkSetupOnStartup` | boolean | `true` | Offer to install missing tools |
-| `gapi.binaryPath` | string | `"api-linter"` | Path to the linter |
-| `gapi.configPath` | string | `""` | Path to `.api-linter.yaml` |
-| `gapi.protoPath` | array | `[]` | Extra import search directories |
-| `gapi.disableRules` | array | `[]` | Rules to disable, e.g. `["core::0192::has-comments"]` |
-| `gapi.enableRules` | array | `[]` | Rules to enable explicitly |
-| `gapi.ignoreCommentDisables` | boolean | `false` | Ignore in-proto disable comments |
-| `gapi.descriptorSetIn` | array | `[]` | FileDescriptorSet files for import resolution |
-| `gapi.setExitStatus` | boolean | `false` | Non-zero exit when findings exist |
-| `gapi.rulesDocumentationEndpoint` | string | `"https://linter.aip.dev"` | Base URL for rule docs |
-| `gapi.formatOnSave` | boolean | `true` | Format the buffer on save |
-| `gapi.formatter` | string | `"buf"` | `buf`, `clang-format`, or `simple` |
-| `gapi.bufPath` | string | `"buf"` | Path to `buf` |
-| `gapi.clangFormatPath` | string | `"clang-format"` | Path to `clang-format` |
-| `gapi.registries` | array | `[]` | Extra BSR hosts, e.g. `["buf.example.com"]` |
-| `gapi.index.enabled` | boolean | `true` | Build a workspace symbol index |
-| `gapi.index.maxMemoryMB` | number | `150` | Soft ceiling for the index |
-| `gapi.index.maxFiles` | number | `20000` | File ceiling for the index |
-| `gapi.protoView.maxFiles` | number | `5000` | File ceiling for the Structure view |
-| `gapi.debugLintLogging` | boolean | `false` | Log full linter settings on every run |
+| Setting                           | Type    | Default                    |                                                       |
+| --------------------------------- | ------- | -------------------------- | ----------------------------------------------------- |
+| `gapi.lintOnStartup`              | boolean | `true`                     | Lint the workspace when it opens                      |
+| `gapi.enableOnSave`               | boolean | `true`                     | Lint on save                                          |
+| `gapi.enableOnType`               | boolean | `false`                    | Lint while typing                                     |
+| `gapi.checkSetupOnStartup`        | boolean | `true`                     | Offer to install missing tools                        |
+| `gapi.binaryPath`                 | string  | `"api-linter"`             | Path to the linter                                    |
+| `gapi.configPath`                 | string  | `""`                       | Path to `.api-linter.yaml`                            |
+| `gapi.protoPath`                  | array   | `[]`                       | Extra import search directories                       |
+| `gapi.disableRules`               | array   | `[]`                       | Rules to disable, e.g. `["core::0192::has-comments"]` |
+| `gapi.enableRules`                | array   | `[]`                       | Rules to enable explicitly                            |
+| `gapi.ignoreCommentDisables`      | boolean | `false`                    | Ignore in-proto disable comments                      |
+| `gapi.descriptorSetIn`            | array   | `[]`                       | FileDescriptorSet files for import resolution         |
+| `gapi.setExitStatus`              | boolean | `false`                    | Non-zero exit when findings exist                     |
+| `gapi.rulesDocumentationEndpoint` | string  | `"https://linter.aip.dev"` | Base URL for rule docs                                |
+| `gapi.formatOnSave`               | boolean | `true`                     | Format the buffer on save                             |
+| `gapi.formatter`                  | string  | `"buf"`                    | `buf`, `clang-format`, or `simple`                    |
+| `gapi.bufPath`                    | string  | `"buf"`                    | Path to `buf`                                         |
+| `gapi.clangFormatPath`            | string  | `"clang-format"`           | Path to `clang-format`                                |
+| `gapi.registries`                 | array   | `[]`                       | Extra BSR hosts, e.g. `["buf.example.com"]`           |
+| `gapi.index.enabled`              | boolean | `true`                     | Build a workspace symbol index                        |
+| `gapi.index.maxMemoryMB`          | number  | `150`                      | Soft ceiling for the index                            |
+| `gapi.index.maxFiles`             | number  | `20000`                    | File ceiling for the index                            |
+| `gapi.protoView.maxFiles`         | number  | `5000`                     | File ceiling for the Structure view                   |
+| `gapi.debugLintLogging`           | boolean | `false`                    | Log full linter settings on every run                 |
 
 ## Configuring the linter
 
@@ -196,7 +196,7 @@ which annotates each finding inline on the pull request diff:
 ```yaml
 - uses: the-protobuf-project/setup-google-api-linter@v1
   with:
-    buf: true            # resolves google/api/* from buf.yaml
+    buf: true # resolves google/api/* from buf.yaml
     paths: "**/*.proto"
 ```
 
@@ -214,13 +214,13 @@ off and per-file ones keep working. It says which limit it hit and why.
 
 ## Requirements
 
-| | |
-| --- | --- |
-| VS Code | 1.146.0 or later |
-| `api-linter` | Downloaded automatically |
-| googleapis, protobuf | Downloaded automatically into `~/.gapi` |
-| `buf` | Recommended — formatting, registry, codegen |
-| `clang-format` | Only if you select it as the formatter |
+|                      |                                             |
+| -------------------- | ------------------------------------------- |
+| VS Code              | 1.146.0 or later                            |
+| `api-linter`         | Downloaded automatically                    |
+| googleapis, protobuf | Downloaded automatically into `~/.gapi`     |
+| `buf`                | Recommended — formatting, registry, codegen |
+| `clang-format`       | Only if you select it as the formatter      |
 
 **Check Setup** reports the state of all five, with the install command for your
 platform, and the status bar shows which `api-linter` you are actually running.

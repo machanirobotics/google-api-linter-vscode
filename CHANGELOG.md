@@ -74,7 +74,7 @@ All notable changes to this extension are documented here. The format follows
   config's directory that `exclude` covers now excludes the directory it
   points at.
 - **Enum values inside an option body are highlighted.** The `kv` rule's end
-  pattern is a lookahead on the first letter of the *value*, so it closed the
+  pattern is a lookahead on the first letter of the _value_, so it closed the
   rule before `#constants` could ever match and every identifier written after
   a `:` went unscoped — `element: ELEMENT_ACTUATOR` coloured the key and left
   the value plain, while the same member written in a `[...]` list coloured
@@ -82,7 +82,7 @@ All notable changes to this extension are documented here. The format follows
   now run before the end pattern, and `#constants` accepts the digits an
   all-caps member may contain (`UNIT_M_PER_S_POW_2`).
 - **A dotted accessor chain is fully scoped.** `(\w+|\(...\))(\.\w+)*`
-  retained only the *last* repetition of the trailing group, so in
+  retained only the _last_ repetition of the trailing group, so in
   `(buf.validate.field).enum.defined_only` the `.enum` was unscoped and
   `.defined_only` was not. Both `optionName` and `optionStmt` now capture the
   whole chain in one group.
@@ -175,7 +175,7 @@ how to.
   plugin can be run on its own.
 - **Details panel**, in the sidebar and as an editor tab, showing a symbol's
   fields, annotations and the rules that fired on it — including option keys
-  that are *absent*, which is what the rule is usually complaining about.
+  that are _absent_, which is what the rule is usually complaining about.
 - **Problems view** grouped by rule, answering "which rule is firing 34 times"
   rather than "what is wrong with this file".
 - **Annotation support derived from the schema.** Hover, completion, semantic
@@ -210,7 +210,7 @@ how to.
   the scanner had ever seen, including the nineteen googleapis declares; it now
   counts what the workspace actually applies.
 - **Check Setup** — inspects the toolchain and reports what is installed, what
-  is missing, and how to install it on *this* machine. Hints are
+  is missing, and how to install it on _this_ machine. Hints are
   platform-specific: Homebrew on macOS, apt/dnf/pacman on Linux, winget or
   Scoop on Windows, with Go as the cross-platform fallback. A manager that is
   not installed is shown and marked rather than hidden, because on a fresh

@@ -11,6 +11,7 @@ Use this to try the extension in a real VS Code window with the smoke-test proto
 ### Option A: From VS Code (Debug panel)
 
 1. **Build** the extension (if needed):
+
    ```bash
    bun run compile
    ```

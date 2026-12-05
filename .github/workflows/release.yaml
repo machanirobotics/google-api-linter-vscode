@@ -3,13 +3,13 @@ name: Release Extension
 on:
   push:
     tags:
-      - 'v*'   # Pushing a tag (e.g. v1.2.0) runs this workflow and creates the release
+      - "v*" # Pushing a tag (e.g. v1.2.0) runs this workflow and creates the release
   release:
     types: [published]
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to release (e.g., 1.2.1)'
+        description: "Version to release (e.g., 1.2.1)"
         required: true
         type: string
 
@@ -17,7 +17,7 @@ jobs:
   build-and-publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: write  # Required to upload release assets
+      contents: write # Required to upload release assets
       # Trusted publishing: GitHub's OIDC token is what the Marketplace trusts,
       # so no Marketplace credential is stored anywhere. The publisher's
       # trusted-publishing page names this repo and this workflow file.
@@ -141,4 +141,3 @@ jobs:
           git add package.json
           git commit -m "chore: bump version to ${{ steps.get-version.outputs.version }} [skip ci]"
           git push origin HEAD:main
-
